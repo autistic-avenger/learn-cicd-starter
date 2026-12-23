@@ -1,6 +1,8 @@
 name: ci
 
-on:
+on: 
+  push:
+    branches: [main]
   pull_request:
     branches: [main]
 
@@ -21,3 +23,5 @@ jobs:
       
       - name: Checkout version
         run: go version
+      - name: Run tests
+        run: go test ./...
